@@ -2,19 +2,21 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>رفرفة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6c27a,#1d1530);--ink:light-dark(#3a1d0e,#fbe7cf);--card:light-dark(#fff4e4,#2b2042)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
+html,body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;padding:16px}
 h1{font:400 44px/1.05 Lalezar,Tajawal,sans-serif;margin:4px 0 2px}
 p{margin:0 0 12px;max-width:60ch;text-align:center}
 #wrap{position:relative;width:min(100%,420px);aspect-ratio:9/16;max-height:calc(100vh - 150px);border-radius:22px;overflow:hidden;box-shadow:0 0 0 6px var(--ink),0 18px 40px rgba(0,0,0,.3);background:#f19a55;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#wrap canvas#c{display:block;width:100%;height:100%;cursor:pointer}
+#wrap canvas#c{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center;padding:16px}
 .ov.dim{background:rgba(58,29,14,.45)}
 .ov h2{font:400 40px/1.05 Lalezar,sans-serif;margin:0;text-shadow:0 3px 0 #3a1d0e}
@@ -134,6 +136,12 @@ function resume(){state='play';show(null);last=performance.now()}
 function input(e){if(e)e.preventDefault();if(state==='play')flap();else if(state==='menu')start();else if(state==='over'&&t>45&&$('over').classList.contains('hid')===false)start();else if(state==='paused')resume()}
 
 cv.addEventListener('pointerdown',input);
+// stop Safari double-tap zoom and pinch zoom
+cv.addEventListener('touchend',e=>e.preventDefault(),{passive:false});
+let lastTouch=0;
+document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouch<350&&!e.target.closest('button'))e.preventDefault();lastTouch=now},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+for(const ev of ['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 $('bStart').onclick=start;$('bAgain').onclick=start;$('bResume').onclick=resume;$('pause').onclick=pause;
 $('bShop').onclick=openShop;$('bShop2').onclick=openShop;
 $('bBack').onclick=()=>{if(state==='over'){show('over')}else{state='menu';refreshMenu();show('menu')}};
