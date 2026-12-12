@@ -90,7 +90,7 @@ kbd{font:inherit;background:var(--card);padding:1px 8px;border-radius:6px}
     <button id="bBack" type="button">رجوع</button>
   </div>
 </div>
-<footer>تمرة = عملة · الدرع الأزرق يحميك من صدمة واحدة · بعد ١٥ نقطة تبدأ الأعمدة بالتحرك<br>ميداليات: برونزية ١٠ · فضية ٢٠ · ذهبية ٣٥ · ماسية ٥٠</footer>
+<footer>تمرة = عملة · الدرع الأزرق يحميك من صدمة واحدة · بعد ١٥ نقطة تبدأ الأعمدة بالتحرك<br>ميداليات: برونزية ١٠ · فضية ٢٠ · ذهبية ٣٥ · ماسية ٥٠<br><small style="opacity:.6">الإصدار ٢</small></footer>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -142,6 +142,7 @@ let lastTouch=0;
 document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouch<350&&!e.target.closest('button'))e.preventDefault();lastTouch=now},{passive:false});
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 for(const ev of ['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 $('bStart').onclick=start;$('bAgain').onclick=start;$('bResume').onclick=resume;$('pause').onclick=pause;
 $('bShop').onclick=openShop;$('bShop2').onclick=openShop;
 $('bBack').onclick=()=>{if(state==='over'){show('over')}else{state='menu';refreshMenu();show('menu')}};
