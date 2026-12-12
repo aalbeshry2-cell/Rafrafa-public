@@ -28,7 +28,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #3a1d0e}
 .hid{display:none!important}
 .dates{color:#fff;display:inline-flex;align-items:center;gap:6px;background:#3a1d0e;border-radius:999px;padding:2px 14px 2px 10px;font-weight:700;font-size:17px}
-.dates i{width:12px;height:16px;border-radius:50%;background:#8a3c12;box-shadow:inset -3px -2px 0 #5a2208;display:inline-block}
+.dates i{width:12px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#fff6e0;box-shadow:inset -3px -2px 0 #e2c48f;display:inline-block}
 .medal{width:86px;height:86px;border-radius:50%;border:5px solid #3a1d0e;display:grid;place-items:center;font:400 34px Lalezar,sans-serif;color:#3a1d0e;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)}
 .card{background:#fff4e4;color:#3a1d0e;border:4px solid #3a1d0e;border-radius:18px;padding:14px;width:100%;max-width:330px;box-shadow:0 6px 0 #3a1d0e}
 .card .big{font:400 30px/1.1 Lalezar,sans-serif}
@@ -48,7 +48,7 @@ kbd{font:inherit;background:var(--card);padding:1px 8px;border-radius:6px}
 </head>
 <body>
 <h1>رفرفة</h1>
-<p>المس الشاشة أو اضغط <kbd>مسافة</kbd> ليرفرف الطائر. اجمع التمر واشترِ طيوراً جديدة.</p>
+<p>المس الشاشة أو اضغط <kbd>مسافة</kbd> ليرفرف الطائر. اجمع البيض واشترِ طيوراً جديدة.</p>
 <div id="wrap">
   <canvas id="c" width="360" height="640" aria-label="ساحة اللعب"></canvas>
   <div id="hud" class="hid"><span class="dates"><i></i><span id="hudD">0</span></span></div>
@@ -58,7 +58,7 @@ kbd{font:inherit;background:var(--card);padding:1px 8px;border-radius:6px}
   <div id="menu" class="ov">
     <h2>جاهز للطيران؟</h2>
     <div class="sub" id="mBest">أفضل نتيجة: 0</div>
-    <span class="dates"><i></i><span id="mD">0</span> تمرة</span>
+    <span class="dates"><i></i><span id="mD">0</span> بيضة</span>
     <div class="row"><button id="bStart" type="button">ابدأ</button><button id="bShop" class="alt" type="button">المتجر</button></div>
   </div>
 
@@ -85,12 +85,12 @@ kbd{font:inherit;background:var(--card);padding:1px 8px;border-radius:6px}
 
   <div id="shop" class="ov dim hid">
     <h2>المتجر</h2>
-    <span class="dates"><i></i><span id="sD">0</span> تمرة</span>
+    <span class="dates"><i></i><span id="sD">0</span> بيضة</span>
     <div class="grid" id="skins"></div>
     <button id="bBack" type="button">رجوع</button>
   </div>
 </div>
-<footer>تمرة = عملة · الدرع الأزرق يحميك من صدمة واحدة · بعد ١٥ نقطة تبدأ الأعمدة بالتحرك<br>ميداليات: برونزية ١٠ · فضية ٢٠ · ذهبية ٣٥ · ماسية ٥٠<br><small style="opacity:.6">الإصدار ٢</small></footer>
+<footer>البيضة = عملة · الدرع الأزرق يحميك من صدمة واحدة · بعد ١٥ نقطة تبدأ الأعمدة بالتحرك<br>ميداليات: برونزية ١٠ · فضية ٢٠ · ذهبية ٣٥ · ماسية ٥٠<br><small style="opacity:.6">الإصدار ٣</small></footer>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -161,7 +161,7 @@ function die(){state='over';t=0;flash=1;shake=12;beep(180,.35,'sawtooth',.08);
     $('oS').textContent=score;$('oB').textContent=save.best;
     const md=$('oMedal');md.textContent=m?m[1]:'—';md.style.background=m?m[2]:'#e8d8c0';md.style.fontSize=m?'22px':'34px';
     const next=[...MEDALS].reverse().find(m=>score<m[0]);
-    $('oMsg').textContent=`جمعت ${runDates} تمرة (المجموع ${save.dates})`+(next?` · ${next[0]-score} نقطة للميدالية ${next[1]}`:'');
+    $('oMsg').textContent=`جمعت ${runDates} بيضة (المجموع ${save.dates})`+(next?` · ${next[0]-score} نقطة للميدالية ${next[1]}`:'');
     show('over')},650)}
 
 function hit(){
@@ -196,7 +196,7 @@ function update(){
     if(state==='play'){
       for(const it of items){it.x-=speed;const ix=it.x,iy=it.free??it.p.top+it.p.gap/2;it.y=iy;
         if(!it.got&&Math.hypot(ix-bird.x,iy-bird.y)<bird.r+12){it.got=1;
-          if(it.k==='date'){runDates++;$('hudD').textContent=runDates;beep(1200,.06,'sine',.07);burst(ix,iy,'#ffd23f',6)}
+          if(it.k==='date'){runDates++;$('hudD').textContent=runDates;beep(1200,.06,'sine',.07);burst(ix,iy,'#fff3d6',6)}
           else{shield=1;beep(660,.25,'sine',.08);toast('حصلت على درع!');burst(ix,iy,'#7fd4ff',10)}}}
       items=items.filter(i=>!i.got&&i.x>-40);
       pipes=pipes.filter(p=>p.x>-60);
@@ -253,9 +253,9 @@ function drawPipe(p){
 function drawItem(it){
   const bob=Math.sin(t/10+it.x/40)*3;x.save();x.translate(it.x,it.y+bob);x.lineWidth=3;x.strokeStyle='#3a1d0e';
   if(it.k==='date'){
-    x.rotate(.4);x.fillStyle='#8a3c12';x.beginPath();x.ellipse(0,0,7,11,0,0,7);x.fill();x.stroke();
-    x.fillStyle='#c0662a';x.beginPath();x.ellipse(-2,-3,2,5,0,0,7);x.fill();
-    x.fillStyle='#e9c46a';x.fillRect(-2,-14,4,4);
+    x.rotate(.15);x.fillStyle='#fff6e0';x.beginPath();x.moveTo(0,-12);x.bezierCurveTo(7,-12,10,0,10,4);x.bezierCurveTo(10,10,5,12,0,12);x.bezierCurveTo(-5,12,-10,10,-10,4);x.bezierCurveTo(-10,0,-7,-12,0,-12);x.closePath();x.fill();x.stroke();
+    x.fillStyle='#e8c89a';x.beginPath();x.arc(3,2,1.6,0,7);x.arc(-4,6,1.3,0,7);x.fill();x.beginPath();x.arc(-2,-4,1.2,0,7);x.fill();
+    x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.ellipse(-4,-4,2,4,-.3,0,7);x.fill();
   } else {
     x.fillStyle='rgba(127,212,255,.35)';x.beginPath();x.arc(0,0,16+Math.sin(t/6)*2,0,7);x.fill();
     x.fillStyle='#2f9bea';x.beginPath();x.moveTo(0,-11);x.lineTo(10,-6);x.lineTo(8,6);x.lineTo(0,12);x.lineTo(-8,6);x.lineTo(-10,-6);x.closePath();x.fill();x.stroke();
@@ -310,12 +310,12 @@ function draw(){
 // shop
 function openShop(){$('sD').textContent=save.dates;
   $('skins').innerHTML=SKINS.map(s=>{const own=save.owned.includes(s.id),on=save.skin===s.id;
-    return`<button class="sk${on?' on':''}${own?'':' lock'}" data-id="${s.id}" type="button"><canvas width="168" height="120"></canvas>${s.name}<small>${on?'مختار':own?'اختر':s.price+' تمرة'}</small></button>`}).join('');
+    return`<button class="sk${on?' on':''}${own?'':' lock'}" data-id="${s.id}" type="button"><canvas width="168" height="120"></canvas>${s.name}<small>${on?'مختار':own?'اختر':s.price+' بيضة'}</small></button>`}).join('');
   for(const b of $('skins').querySelectorAll('.sk')){const c=b.querySelector('canvas').getContext('2d');c.scale(2,2);c.translate(46,32);birdShape(c,SKINS.find(s=>s.id===b.dataset.id),.5,false,0);b.onclick=()=>buy(b.dataset.id)}
   show('shop')}
 function buy(id){const s=SKINS.find(s=>s.id===id);
   if(save.owned.includes(id)){save.skin=id;store();openShop();return}
-  if(save.dates<s.price){toast(`تحتاج ${s.price-save.dates} تمرة زيادة`);return}
+  if(save.dates<s.price){toast(`تحتاج ${s.price-save.dates} بيضة زيادة`);return}
   save.dates-=s.price;save.owned.push(id);save.skin=id;store();beep(990,.2,'triangle',.08);openShop();toast('اشتريت '+s.name+'!')}
 
 let last=performance.now(),acc=0;
